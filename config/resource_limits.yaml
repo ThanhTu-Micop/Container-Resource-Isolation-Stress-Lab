@@ -1,0 +1,73 @@
+# Lab-wide safety caps (INV-01, INV-03)
+lab_safety_caps:
+  max_experiment_duration_seconds: 120
+  default_sampling_interval_seconds: 1.0
+  host_memory_safety_cap_mb: 2048
+  default_pids_limit: 128
+
+# Resource profiles per scenario
+profiles:
+  baseline:
+    protected_service:
+      cpus: "1.0"
+      mem_limit: "512m"
+      pids_limit: 64
+    normal_job:
+      cpus: "0.5"
+      mem_limit: "256m"
+      pids_limit: 32
+
+  cpu_uncontrolled:
+    protected_service:
+      cpus: "1.0"
+      mem_limit: "512m"
+      pids_limit: 64
+    normal_job:
+      cpus: "0.5"
+      mem_limit: "256m"
+      pids_limit: 32
+    stressor:
+      # No dedicated CPU quota; only lab-wide memory/pid safety caps
+      mem_limit: "1024m"
+      pids_limit: 128
+
+  memory_uncontrolled:
+    protected_service:
+      cpus: "1.0"
+      mem_limit: "512m"
+      pids_limit: 64
+    normal_job:
+      cpus: "0.5"
+      mem_limit: "256m"
+      pids_limit: 32
+    stressor:
+      # Host safety cap still enforced
+      mem_limit: "1536m"
+      pids_limit: 128
+
+  combined_pressure:
+    protected_service:
+      cpus: "1.0"
+      mem_limit: "512m"
+      pids_limit: 64
+    normal_job:
+      cpus: "0.5"
+      mem_limit: "256m"
+      pids_limit: 32
+    stressor:
+      mem_limit: "1536m"
+      pids_limit: 128
+
+  cpu_memory_controlled:
+    protected_service:
+      cpus: "1.0"
+      mem_limit: "512m"
+      pids_limit: 64
+    normal_job:
+      cpus: "0.5"
+      mem_limit: "256m"
+      pids_limit: 32
+    stressor:
+      cpus: "0.5"
+      mem_limit: "256m"
+      pids_limit: 64

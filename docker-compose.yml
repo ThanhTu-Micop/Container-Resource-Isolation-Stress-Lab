@@ -1,0 +1,37 @@
+services:
+  protected_service:
+    build:
+      context: ./workloads/protected_service
+    container_name: lab_protected_service
+    ports:
+      - "8000:8000"
+    cpus: ${PROTECTED_CPUS:-1.0}
+    mem_limit: ${PROTECTED_MEM:-512m}
+    pids_limit: ${PROTECTED_PIDS:-64}
+    restart: "no"
+
+  normal_job:
+    build:
+      context: ./workloads/normal_job
+    container_name: lab_normal_job
+    environment:
+      - JOB_INTERVAL_SEC=${JOB_INTERVAL_SEC:-0.5}
+      - JOB_DURATION_SEC=${JOB_DURATION_SEC:-35}
+    cpus: ${NORMAL_CPUS:-0.5}
+    mem_limit: ${NORMAL_MEM:-256m}
+    pids_limit: ${NORMAL_PIDS:-32}
+    restart: "no"
+
+  stressor:
+    build:
+      context: ./workloads/stressor
+    container_name: lab_stressor
+    profiles: ["stress"]
+    environment:
+      - STRESS_MODE=${STRESS_MODE:-cpu}
+      - STRESS_WORKERS=${STRESS_WORKERS:-2}
+      - STRESS_MEMORY_MB=${STRESS_MEMORY_MB:-256}
+      - STRESS_DURATION_SEC=${STRESS_DURATION_SEC:-30}
+    mem_limit: ${STRESS_MEM:-1024m}
+    pids_limit: ${STRESS_PIDS:-128}
+    restart: "no"

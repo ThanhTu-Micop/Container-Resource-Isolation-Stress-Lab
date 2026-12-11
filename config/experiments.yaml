@@ -1,0 +1,46 @@
+experiments:
+  EXP-01:
+    scenario: baseline
+    description: "Normal baseline without stressor"
+    duration_seconds: 30
+    sampling_interval_seconds: 1.0
+    stressor_mode: none
+    request_rate_rps: 20
+
+  EXP-02:
+    scenario: cpu_uncontrolled
+    description: "CPU uncontrolled adversary causing controlled baseline failure"
+    duration_seconds: 30
+    sampling_interval_seconds: 1.0
+    stressor_mode: cpu
+    stressor_workers: 4
+    request_rate_rps: 20
+
+  EXP-05:
+    scenario: cpu_memory_controlled
+    description: "CPU + Memory controlled via cgroup v2 limits"
+    duration_seconds: 30
+    sampling_interval_seconds: 1.0
+    stressor_mode: both
+    stressor_workers: 4
+    stressor_memory_mb: 256
+    request_rate_rps: 20
+
+  EXP-03:
+    scenario: memory_uncontrolled
+    description: "Memory uncontrolled pressure with lab safety cap"
+    duration_seconds: 30
+    sampling_interval_seconds: 1.0
+    stressor_mode: memory
+    stressor_memory_mb: 512
+    request_rate_rps: 20
+
+  EXP-04:
+    scenario: combined_pressure
+    description: "Combined CPU + Memory pressure (cross-channel interference)"
+    duration_seconds: 30
+    sampling_interval_seconds: 1.0
+    stressor_mode: both
+    stressor_workers: 4
+    stressor_memory_mb: 512
+    request_rate_rps: 20
